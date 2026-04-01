@@ -13,7 +13,7 @@ function App() {
     setLoading(true);
     try {
       // Dhyaan dena: Deployment ke baad ye URL change hoga (Render ka URL aayega)
-      const res = await axios.get("http://localhost:5000/get-joke");
+      const res = await axios.get("https://joke-generator-dnpl.onrender.com");
       setJoke(res.data);
     } catch (err) {
       setJoke({
