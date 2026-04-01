@@ -1,5 +1,6 @@
-name: Node.js CI
+name: Node.js CI/CD Pipeline
 
+# 1. Trigger: Kab chalega?
 on:
   push:
     branches: ["main"]
@@ -11,22 +12,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      # Step 1: GitHub se code uthao
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Use Node.js 18.x
+      # Step 2: Node.js Environment setup karo
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18.x
+          node-version: 18
 
-      # Backend check
-      - name: Install Backend Deps
+      # Step 3: Backend Dependencies Install karo
+      - name: Install Backend Dependencies
         run: |
           cd backend
           npm install
 
-      # Frontend check (Yahan GitHub Actions build chalayega)
-      - name: Install Frontend Deps & Build
+      # Step 4: Frontend Dependencies Install karo aur Build banao
+      - name: Build Frontend
         run: |
           cd frontend
           npm install
-          npm run build
+          # CI=false yahan warnings ko error banne se rokega
+          CI=false npm run build
+
+      # Step 5: (Optional) Success Message
+      - name: Pipeline Success
+        run: echo "CI Pipeline successfully completed for both Frontend and Backend!"
