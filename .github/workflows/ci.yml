@@ -1,6 +1,5 @@
 name: Node.js CI/CD Pipeline
 
-# 1. Trigger: Kab chalega?
 on:
   push:
     branches: ["main"]
@@ -12,30 +11,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: GitHub se code uthao
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Step 2: Node.js Environment setup karo
+      # YAHAN CHANGE KIYA HAI: Node 18 ki jagah 22 use kar rahe hain
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
 
-      # Step 3: Backend Dependencies Install karo
       - name: Install Backend Dependencies
         run: |
           cd backend
           npm install
 
-      # Step 4: Frontend Dependencies Install karo aur Build banao
       - name: Build Frontend
         run: |
           cd frontend
           npm install
-          # CI=false yahan warnings ko error banne se rokega
           CI=false npm run build
 
-      # Step 5: (Optional) Success Message
       - name: Pipeline Success
-        run: echo "CI Pipeline successfully completed for both Frontend and Backend!"
+        run: echo "CI Pipeline successfully completed with Node 22!"
