@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import "./App.css";
+import "./index.css";
 
 function App() {
   const [joke, setJoke] = useState({

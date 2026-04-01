@@ -187,8 +187,7 @@
 
 
 
-
-/* Reset */
+/* 
 * {
   margin: 0;
   padding: 0;
@@ -196,7 +195,7 @@
   font-family: "Poppins", sans-serif;
 }
 
-/* Background */
+
 body {
   background: linear-gradient(135deg, #667eea, #764ba2);
   height: 100vh;
@@ -205,20 +204,17 @@ body {
   align-items: center;
 }
 
-/* Main container */
 .App {
   text-align: center;
   color: #fff;
 }
 
-/* Heading */
 .App h1 {
   margin-bottom: 30px;
   font-size: 2.5rem;
   letter-spacing: 1px;
 }
 
-/* Card */
 .card {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
@@ -233,7 +229,6 @@ body {
   transform: translateY(-5px);
 }
 
-/* Joke text */
 .card h3 {
   font-size: 1.4rem;
   margin-bottom: 15px;
@@ -245,7 +240,6 @@ body {
   color: #f1f1f1;
 }
 
-/* Button */
 button {
   padding: 12px 25px;
   border: none;
@@ -258,20 +252,17 @@ button {
   transition: all 0.3s ease;
 }
 
-/* Button hover */
 button:hover {
   transform: scale(1.05);
   box-shadow: 0 5px 15px rgba(255, 118, 136, 0.4);
 }
 
-/* Disabled button */
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
 }
 
-/* Responsive */
 @media (max-width: 400px) {
   .card {
     width: 90%;
@@ -281,4 +272,4 @@ button:disabled {
   .App h1 {
     font-size: 2rem;
   }
-}
+} */
